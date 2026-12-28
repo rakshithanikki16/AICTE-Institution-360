@@ -1,7 +1,7 @@
-'use strict';
+﻿'use strict';
 // Development-only fictional dataset. Never use with real complaint records.
 const config = require('./config');
-if (config.env !== 'development') throw new Error('Development only.');
+if (config.env !== 'development' && !(config.env === 'production' && process.env.HOSTED_DEMO === 'true')) throw new Error('Development only.');
 const db = require('./db');
 const { routeComplaint } = require('./services/routing');
 const { reevaluateAlerts } = require('./services/alerts');
@@ -45,3 +45,4 @@ db.transaction(()=>{
  if(added){ audit({actorLabel:'Synthetic demo seed',event:'DEMO_DATA_SEEDED',target:'DEMO-V2',details:{count:added}}); reevaluateAlerts(); }
 })();
 console.log(`Added ${added} fictional complaints. Total demo records: ${db.prepare("SELECT COUNT(*) n FROM complaints WHERE id LIKE 'DEMO-V2-%'").get().n}. Existing accounts unchanged.`);
+

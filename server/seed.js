@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 /**
  * Seed script.
@@ -19,7 +19,7 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const config = require('./config');
 
-if (config.env === 'production') {
+if (config.env === 'production' && process.env.HOSTED_DEMO !== 'true') {
   throw new Error('Demo seed is not available in production.');
 }
 const db = require('./db');
@@ -27,6 +27,7 @@ const { BUREAUS, DEPARTMENTS } = require('./config/bureaus');
 const { newId } = require('./lib/ids');
 
 const RESET = process.argv.includes('--reset');
+if (config.env === 'production' && RESET) throw new Error('Reset disabled in production.');
 
 const generatedPassword = () => crypto.randomBytes(18).toString('base64url');
 const DEMO_PASSWORD = process.env.SEED_DEMO_PASSWORD || generatedPassword();
@@ -130,7 +131,7 @@ function main() {
   console.log('\nDEMO ACCOUNTS (development only - change these before any real use)');
   console.log('='.repeat(72));
   for (const a of demoAccounts) {
-    console.log(`${a.role.padEnd(18)} ${a.email.padEnd(48)} ${a.password}`);
+    console.log(`${a.role.padEnd(18)} ${a.email.padEnd(48)} ${config.env === "production" ? "[hidden]" : a.password}`);
   }
   console.log('='.repeat(72));
   console.log('Login: /login.html  (bureau+department for officers, "Executive login" for executive/admin)');
@@ -140,3 +141,4 @@ function main() {
 }
 
 main();
+
