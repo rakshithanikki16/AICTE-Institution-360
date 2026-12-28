@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Submit a Complaint</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1b2233;--muted:#66708a;--border:#d9deea;--accent:#2f5bea;--accent-t:#fff;--soft:#eaf0ff;--err:#c62828;--ok:#1b7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#181d2a;--text:#e8ecf6;--muted:#97a1bb;--border:#2b3347;--accent:#6f93ff;--accent-t:#0b0f1a;--soft:#1e2740;--err:#ff7b7b;--ok:#5fd394;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131c;--card:#181d2a;--text:#e8ecf6;--muted:#97a1bb;--border:#2b3347;--accent:#6f93ff;--accent-t:#0b0f1a;--soft:#1e2740;--err:#ff7b7b;--ok:#5fd394;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 20px 8px;max-width:1120px;margin:auto}
+h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:var(--muted)}
+.wrap{max-width:1120px;margin:auto;padding:16px 20px 40px;display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.prev{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px;display:flex;gap:8px;align-items:center}
+.n{background:var(--accent);color:var(--accent-t);width:22px;height:22px;border-radius:50%;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.g{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.g{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+label i{color:var(--err);font-style:normal}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.err{font-size:12px;color:var(--err);min-height:0;margin-top:3px}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.hid{display:none!important}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+.chk input{width:auto;margin-top:3px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 18px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+button.p{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.6;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.prev h2{margin:0 0 4px;font-size:16px}
+.ps{margin-top:12px}
+.ps h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pr{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}
+.pr b{flex:0 0 42%;font-weight:600;color:var(--muted)}
+.pr span{flex:1;word-break:break-word}
+.badge{display:inline-block;background:var(--soft);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.empty{color:var(--muted);font-size:13px}
+.ok{border-color:var(--ok)}
+.ok h2{color:var(--ok)}
+.pick{position:relative}
+.res{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 30px -12px rgba(15,41,66,.35);max-height:220px;overflow:auto;z-index:20}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:9px 11px;font-size:13px;background:transparent}
+.res button:last-child{border-bottom:0}
+.res button:hover,.res button:focus{background:var(--soft);outline:none}
+.res small{display:block;color:var(--muted);font-size:11px}
+</style>
+<link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="portfolio-form">
+<header>
+<div class="portfolio-brand"><a href="index.html">360° · Institution 360</a><span>Independent demo prototype</span></div>
+<h1>Submit a Complaint</h1>
+<p>Report an issue about an AICTE-approved institution. Fields marked <span style="color:var(--err)">*</span> are required.</p>
+</header>
+<div class="wrap">
+<div>
+<form id="f" novalidate>
+<div class="card"><h2><span class="n">1</span>Who is filing?</h2>
+<div class="g">
+<div class="f full"><label for="ctype">I am a <i>*</i></label>
+<select id="ctype" required><option value="">Select…</option><option>Student</option><option>Parent / Guardian</option><option>Faculty</option><option>Non-teaching staff</option><option>Alumni</option><option>Other stakeholder</option></select><div class="err"></div></div>
+<div class="f full"><label class="chk"><input type="checkbox" id="anon">Keep my identity confidential from the institution</label><div class="hint">Your name, email and mobile are withheld from the institution-facing views and exports. The reviewing authority keeps a complete record.</div></div>
+</div></div>
+
+<div class="card"><h2><span class="n">2</span>Your details</h2>
+<div class="g">
+<div class="f"><label for="name">Full name <i>*</i></label><input id="name" required autocomplete="name"><div class="err"></div></div>
+<div class="f"><label for="email">Email <i>*</i></label><input id="email" type="email" required autocomplete="email"><div class="err"></div></div>
+<div class="f"><label for="mobile">Mobile number <i>*</i></label><input id="mobile" inputmode="numeric" maxlength="10" required placeholder="10-digit number"><div class="err"></div></div>
+<div class="f" data-t="Student,Faculty,Non-teaching staff"><label for="idno" id="idl">Roll number</label><input id="idno"><div class="err"></div></div>
+<div class="f" data-t="Student"><label for="course">Course / branch</label><input id="course" placeholder="e.g. B.Tech CSE"></div>
+<div class="f" data-t="Student"><label for="year">Year of study</label><select id="year"><option value="">Select…</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option></select></div>
+<div class="f" data-t="Faculty,Non-teaching staff"><label for="dept">Department / designation</label><input id="dept"></div>
+<div class="f" data-t="Parent / Guardian"><label for="child">Student’s name <i>*</i></label><input id="child" data-req="1"><div class="err"></div></div>
+<div class="f" data-t="Parent / Guardian"><label for="rel">Relationship <i>*</i></label><select id="rel" data-req="1"><option value="">Select…</option><option>Father</option><option>Mother</option><option>Guardian</option></select><div class="err"></div></div>
+<div class="f" data-t="Alumni"><label for="pass">Passing-out year</label><input id="pass" inputmode="numeric" maxlength="4"></div>
+</div></div>
+
+<div class="card"><h2><span class="n">3</span>Institution details</h2>
+<div class="g">
+<div class="f full">
+  <label for="inst">Institution name <i>*</i></label>
+  <div class="pick">
+    <input id="inst" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="instres" placeholder="Search the institution list, or type the full name">
+    <div id="instres" class="res hid" role="listbox" aria-label="Institution matches"></div>
+  </div>
+  <input type="hidden" id="instid">
+  <div class="hint" id="insthint">Start typing to search institutions held by the platform. If yours is not listed, type its full name and continue.</div>
+  <div class="err"></div>
+</div>
+<div class="f"><label for="aid">AICTE application / permanent ID</label><input id="aid" placeholder="If known"><div class="hint">Helps us match the right institution.</div></div>
+<div class="f"><label for="itype">Institution type <i>*</i></label>
+<select id="itype" required><option value="">Select…</option><option>Engineering &amp; Technology</option><option>Management (MBA / PGDM)</option><option>Pharmacy</option><option>Architecture &amp; Planning</option><option>Computer Applications (MCA)</option><option>Hotel Management</option><option>Polytechnic / Diploma</option><option>Other</option></select><div class="err"></div></div>
+<div class="f"><label for="state">State / UT <i>*</i></label><select id="state" required></select><div class="err"></div></div>
+<div class="f"><label for="dist">District / city <i>*</i></label><input id="dist" required><div class="err"></div></div>
+<div class="f full"><label for="prog">Programme / department concerned</label><input id="prog" placeholder="Optional"></div>
+</div></div>
+
+<div class="card"><h2><span class="n">4</span>Complaint details</h2>
+<div class="g">
+<div class="f"><label for="cat">Category <i>*</i></label>
+<select id="cat" required><option value="">Select…</option><option>Fee / refund issue</option><option>Admission irregularity</option><option>Examination / results</option><option>Ragging</option><option>Harassment (including workplace / women)</option><option>Harassment of SC/ST/minority students or staff</option><option>Faculty shortage / quality</option><option>Infrastructure / labs / library</option><option>Hostel / canteen / transport</option><option>Placement misrepresentation</option><option>Scholarship issue</option><option>Fake approval / affiliation claim</option><option>Certificate / document withholding</option><option>Other</option></select><div class="err"></div></div>
+<div class="f"><label for="urg">Urgency</label><select id="urg"><option>Normal</option><option>High</option><option>Critical (safety / harassment)</option></select></div>
+<div class="f full" id="rag" class="hid"><div class="note">If you or someone is in immediate danger, call 112. For ragging you can also call the National Anti-Ragging Helpline: 1800-180-5522.</div></div>
+<div class="f full"><label for="subj">Subject <i>*</i></label><input id="subj" maxlength="120" required placeholder="One-line summary"><div class="err"></div></div>
+<div class="f"><label for="date">Date of incident</label><input id="date" type="date"></div>
+<div class="f"><label for="prior">Raised with the institution first?</label><select id="prior"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+<div class="f full" data-p="1"><label for="pref">Reference no. / date of earlier complaint</label><input id="pref"></div>
+<div class="f full"><label for="desc">Describe the issue <i>*</i></label><textarea id="desc" required placeholder="What happened, when, who was involved, and the impact."></textarea><div class="hint"><span id="cnt">0</span> characters (minimum 50)</div><div class="err"></div></div>
+<div class="f full"><label for="res">Resolution you are seeking</label><input id="res" placeholder="e.g. refund of fees, inquiry, action against staff"></div>
+<div class="f full"><label for="files">Evidence (PDF / JPG / PNG, up to 5 files, 5 MB each)</label><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><div class="err"></div></div>
+</div></div>
+
+<div class="card"><h2><span class="n">5</span>Declaration</h2>
+<div class="f"><label class="chk"><input type="checkbox" id="decl" required>I declare that the information given is true to the best of my knowledge and I understand that false complaints may be rejected. <i>*</i></label><div class="err"></div></div>
+<div class="row" style="margin-top:14px"><button class="p" type="submit" id="send">Submit complaint</button><button type="button" id="rst">Clear form</button></div>
+</div>
+</form>
+<div id="done" class="card ok hid"></div>
+</div>
+
+<aside class="prev card" aria-live="polite"><h2>Live preview</h2><div class="hint">This is how your complaint will be recorded.</div><div id="pv"></div></aside>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/complaint-nlp.js"></script>
+<script src="js/complaint-nlp-ui.js" defer></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var states="Andhra Pradesh,Arunachal Pradesh,Assam,Bihar,Chhattisgarh,Goa,Gujarat,Haryana,Himachal Pradesh,Jharkhand,Karnataka,Kerala,Madhya Pradesh,Maharashtra,Manipur,Meghalaya,Mizoram,Nagaland,Odisha,Punjab,Rajasthan,Sikkim,Tamil Nadu,Telangana,Tripura,Uttar Pradesh,Uttarakhand,West Bengal,Andaman and Nicobar Islands,Chandigarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Jammu and Kashmir,Ladakh,Lakshadweep,Puducherry".split(",");
+$("state").innerHTML='<option value="">Select…</option>'+states.map(function(s){return "<option>"+s+"</option>"}).join("");
+var F=$("f");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function v(i){var e=$(i);return e.type==="checkbox"?e.checked:e.value.trim()}
+
+/* ---------- institution picker (server search + free-text fallback) ---------- */
+var instTimer=null, instSel=null;
+var box=$("instres"), instInput=$("inst");
+function hideRes(){box.classList.add("hid");instInput.setAttribute("aria-expanded","false")}
+function renderRes(list){
+  if(!list.length){box.innerHTML='<div style="padding:9px 11px;font-size:12px;color:var(--muted)">No match in the platform list. You can type the full institution name and continue.</div>';box.classList.remove("hid");instInput.setAttribute("aria-expanded","true");return}
+  box.innerHTML=list.map(function(it,i){
+    return '<button type="button" data-i="'+i+'" role="option">'+esc(it.name)+'<small>'+esc(it.aicte_id||'No AICTE ID on record')+(it.state?' · '+esc(it.state):'')+'</small></button>';
+  }).join('');
+  box.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var it=list[parseInt(btn.getAttribute("data-i"),10)];
+      instInput.value=it.name; $("instid").value=it.id;
+      if(it.aicte_id)$("aid").value=it.aicte_id;
+      if(it.type&&[].some.call($("itype").options,function(o){return o.text===it.type}))$("itype").value=it.type;
+      $("state").value=it.state||""; $("dist").value=it.district||"";
+      instSel=it; hideRes(); sync();
+    });
+  });
+  box.classList.remove("hid");instInput.setAttribute("aria-expanded","true");
+}
+async function searchInst(q){
+  try{
+    var data=await A360.api("/institutions?q="+encodeURIComponent(q));
+    renderRes(data.institutions||[]);
+  }catch(e){ hideRes(); }
+}
+instInput.addEventListener("input",function(){
+  instSel=null; $("instid").value="";
+  var q=instInput.value.trim();
+  clearTimeout(instTimer);
+  if(q.length<2){hideRes();return}
+  instTimer=setTimeout(function(){searchInst(q)},220);
+});
+instInput.addEventListener("focus",function(){ if(instInput.value.trim().length>=2) searchInst(instInput.value.trim()); });
+document.addEventListener("click",function(e){ if(!e.target.closest(".pick")) hideRes(); });
+instInput.addEventListener("keydown",function(e){ if(e.key==="Escape") hideRes(); });
+
+function sync(){
+var t=v("ctype");
+F.querySelectorAll("[data-t]").forEach(function(g){
+var on=t&&g.getAttribute("data-t").split(",").indexOf(t)>-1;
+g.classList.toggle("hid",!on);
+g.querySelectorAll("[data-req]").forEach(function(x){if(on)x.setAttribute("required","");else x.removeAttribute("required")});
+});
+$("idl").textContent=t==="Student"?"Roll / enrolment number":"Employee ID";
+F.querySelector("[data-p]").classList.toggle("hid",v("prior")!=="Yes");
+$("rag").classList.toggle("hid",v("cat")!=="Ragging");
+$("cnt").textContent=$("desc").value.length;
+render();
+}
+function rows(list){return list.filter(function(r){return r[1]}).map(function(r){return '<div class="pr"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join("")}
+function data(){
+var fl=Array.prototype.map.call($("files").files,function(f){return f.name});
+return {
+complainant:{type:v("ctype"),name:v("name"),email:v("email"),mobile:v("mobile"),confidential:v("anon"),id_number:v("idno"),course:v("course"),year:v("year"),department:v("dept"),student_name:v("child"),relationship:v("rel"),passing_year:v("pass")},
+institution:{name:v("inst"),aicte_id:v("aid"),type:v("itype"),state:v("state"),district:v("dist"),programme:v("prog"),id:$("instid").value},
+complaint:{category:v("cat"),urgency:v("urg"),subject:v("subj"),incident_date:v("date"),raised_with_institution:v("prior"),earlier_reference:v("pref"),description:v("desc"),resolution_sought:v("res"),attachments:fl}
+}}
+function render(){
+var d=data(),c=d.complainant,i=d.institution,k=d.complaint;
+var t=c.type;
+var a=rows([["Filing as",t],["Name",c.name],["Email",c.email],["Mobile",c.mobile],["ID number",t?c.id_number:""],["Course",c.course],["Year",c.year],["Department",c.department],["Student",c.student_name],["Relationship",c.relationship],["Passing year",c.passing_year]]);
+var b=rows([["Institution",i.name],["AICTE ID",i.aicte_id],["Type",i.type],["State",i.state],["District",i.district],["Programme",i.programme]]);
+var e=rows([["Category",k.category],["Urgency",k.urgency],["Subject",k.subject],["Incident date",k.incident_date],["Raised earlier",k.raised_with_institution],["Earlier ref.",k.earlier_reference],["Details",k.description.length>220?k.description.slice(0,220)+"…":k.description],["Seeking",k.resolution_sought],["Files",k.attachments.join(", ")]]);
+$("pv").innerHTML=
+(c.confidential?'<div class="ps"><span class="badge">Identity confidential</span></div>':"")+
+'<div class="ps"><h3>Complainant</h3>'+(a||'<div class="empty">Nothing entered yet.</div>')+'</div>'+
+'<div class="ps"><h3>Institution</h3>'+(b||'<div class="empty">Nothing entered yet.</div>')+'</div>'+
+'<div class="ps"><h3>Complaint</h3>'+(e||'<div class="empty">Nothing entered yet.</div>')+'</div>';
+}
+function setErr(el,msg){var w=el.closest(".f");if(!w)return;w.classList.toggle("bad",!!msg);var x=w.querySelector(".err");if(x)x.textContent=msg||""}
+function validate(){
+var first=null,ok=true;
+F.querySelectorAll("input,select,textarea").forEach(function(el){
+if(el.closest(".hid")){setErr(el,"");return}
+var m="";
+if(el.hasAttribute("required")){
+if(el.type==="checkbox"?!el.checked:!el.value.trim())m=el.type==="checkbox"?"Please accept the declaration.":"This field is required."}
+if(!m&&el.id==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))m="Enter a valid email address.";
+if(!m&&el.id==="mobile"&&!/^[6-9]\d{9}$/.test(el.value))m="Enter a valid 10-digit mobile number.";
+if(!m&&el.id==="desc"&&el.value.trim().length<50)m="Please give at least 50 characters.";
+if(!m&&el.id==="files"&&el.files.length){
+if(el.files.length>5)m="Maximum 5 files.";
+else Array.prototype.forEach.call(el.files,function(f){if(f.size>5*1024*1024)m=f.name+" is larger than 5 MB."})}
+setErr(el,m);
+if(m){ok=false;if(!first)first=el}
+});
+if(first)first.focus();
+return ok}
+F.addEventListener("input",sync);F.addEventListener("change",sync);
+
+/* ---------- submit to the server ---------- */
+F.addEventListener("submit",async function(ev){
+ev.preventDefault();
+if(!validate())return;
+var d=data();
+var fd=new FormData();
+fd.append("complainant_type",d.complainant.type);
+fd.append("complainant_name",d.complainant.name);
+fd.append("complainant_email",d.complainant.email);
+fd.append("complainant_mobile",d.complainant.mobile);
+fd.append("confidential",d.complainant.confidential?"true":"false");
+fd.append("id_number",d.complainant.id_number||"");
+fd.append("course",d.complainant.course||"");
+fd.append("year_of_study",d.complainant.year||"");
+fd.append("department",d.complainant.department||"");
+fd.append("student_name",d.complainant.student_name||"");
+fd.append("relationship",d.complainant.relationship||"");
+fd.append("passing_year",d.complainant.passing_year||"");
+fd.append("institution_id",d.institution.id||"");
+fd.append("institution_name",d.institution.name);
+fd.append("institution_aicte_id",d.institution.aicte_id||"");
+fd.append("institution_type",d.institution.type||"");
+fd.append("institution_state",d.institution.state||"");
+fd.append("institution_district",d.institution.district||"");
+fd.append("category",d.complaint.category);
+fd.append("urgency",d.complaint.urgency);
+fd.append("subject",d.complaint.subject);
+fd.append("incident_date",d.complaint.incident_date||"");
+fd.append("raised_with_institution",d.complaint.raised_with_institution||"");
+fd.append("earlier_reference",d.complaint.earlier_reference||"");
+fd.append("description",d.complaint.description);
+fd.append("resolution_sought",d.complaint.resolution_sought||"");
+fd.append("declaration","true");
+Array.prototype.forEach.call($("files").files,function(f){fd.append("files",f)});
+
+var btn=$("send"); btn.disabled=true; btn.textContent="Submitting…";
+try{
+  var out=await A360.api("/complaints",{method:"POST",body:fd});
+  var box=$("done");
+  box.innerHTML='<h2>Complaint received</h2><p>Your reference number is <span class="badge">'+esc(out.reference)+'</span>. Keep it to track the complaint.</p>'+
+  '<p class="hint">This complaint has been recorded on the AICTE Institution 360 server and routed to the responsible department. It is not an acknowledgement from AICTE.</p>'+
+  '<div class="row"><a href="track.html"><button type="button" class="p">Track this complaint</button></a><button type="button" id="nw">File another complaint</button></div>';
+  box.classList.remove("hid");F.classList.add("hid");
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  $("nw").onclick=function(){F.reset();$("instid").value="";$("instres").classList.add("hid");box.classList.add("hid");F.classList.remove("hid");sync()};
+}catch(err){
+  var msg=err.message||"The complaint could not be submitted.";
+  if(err.data&&err.data.issues&&err.data.issues.length)msg=err.data.issues.map(function(i){return i.message}).join(" ");
+  alert(msg);
+}finally{
+  btn.disabled=false; btn.textContent="Submit complaint";
+}
+});
+$("rst").onclick=function(){F.reset();$("instid").value="";hideRes();F.querySelectorAll(".bad").forEach(function(w){w.classList.remove("bad")});sync()};
+sync();
+})();
+</script>
+</body>
+</html>

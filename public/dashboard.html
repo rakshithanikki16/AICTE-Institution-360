@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Dashboard · Institution 360°</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    navy: { 50: '#f0f4f8', 100: '#d9e2ec', 700: '#1b365d', 800: '#0f2942', 900: '#0b1d3a' }
+  } } } };
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .skip-link { position: absolute; left: -9999px; }
+  .skip-link:focus { left: 8px; top: 8px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+<link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="portfolio-dashboard min-h-screen bg-slate-100 text-slate-800 antialiased">
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="sticky top-0 z-40 border-b border-navy-700 bg-navy-900 text-white">
+  <div class="flex items-center justify-between gap-3 px-4 py-2.5">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-700 text-[11px] font-extrabold text-white">360<span class="text-cyan-300">°</span></span>
+      <span class="hidden sm:block">
+        <span class="block text-sm font-bold leading-tight">Institution 360°</span>
+        <span class="block text-[10px] text-slate-300">Multi-bureau complaint platform</span>
+      </span>
+    </a>
+    <div class="flex flex-1 items-center justify-end gap-3">
+      <span id="scope-badge" class="hidden rounded-full bg-navy-800 px-3 py-1 text-[10px] font-semibold text-slate-200 sm:inline"></span>
+      <div class="relative">
+        <button id="bell" class="relative rounded-lg p-2 text-slate-300 transition hover:bg-navy-800 hover:text-white" aria-haspopup="true" aria-expanded="false" aria-label="Alerts">
+          <span aria-hidden="true">🔔</span>
+          <span id="bell-badge" class="hidden absolute -right-0.5 -top-0.5 min-w-[18px] rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-[18px] text-white">0</span>
+        </button>
+        <div id="bell-menu" class="hidden absolute right-0 mt-2 w-80 rounded-lg border border-slate-200 bg-white text-slate-800 shadow-xl">
+          <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-3 py-2 text-xs font-semibold"><span>Alerts</span><button id="bell-more" class="text-blue-600 hover:underline">See all</button></div>
+          <div id="bell-list" class="max-h-72 overflow-y-auto custom-scrollbar text-xs"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 border-l border-navy-700 pl-3">
+        <span id="avatar" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-xs font-bold">--</span>
+        <span class="hidden text-left text-xs lg:block">
+          <span id="user-name" class="block font-semibold text-slate-100">…</span>
+          <span id="user-role" class="block text-[10px] text-slate-400"></span>
+        </span>
+      </div>
+      <button id="logout" class="rounded-md border border-slate-600 px-3 py-1.5 text-[10px] font-semibold text-slate-200 transition hover:bg-navy-800">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="flex min-h-[calc(100vh-57px)]">
+  <aside class="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
+    <p class="portfolio-nav-label">WORKSPACE</p>
+    <nav id="sidebar" class="flex flex-col gap-1 p-3" aria-label="Modules"></nav>
+    <div class="border-t border-slate-200 bg-slate-50 p-3">
+      <button id="refresh" class="flex w-full items-center justify-center gap-2 rounded-lg bg-navy-800 py-2 text-xs font-semibold text-white transition hover:bg-navy-900">⟳ Refresh from server</button>
+      <p class="mt-1 text-center text-[10px] text-slate-500">Reloads live data from your own server.</p>
+    </div>
+  </aside>
+
+  <main id="main" class="min-w-0 flex-1 p-4 md:p-6">
+    <p class="portfolio-demo">Independent hackathon prototype · Fictional demo data · Not an official AICTE service</p>
+    <div class="mb-4 flex items-center gap-2 md:hidden">
+      <label for="mobile-nav" class="text-xs font-semibold">Module</label>
+      <select id="mobile-nav" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs"></select>
+    </div>
+
+    <section id="panel-overview" class="panel" aria-labelledby="h-overview"><h2 id="h-overview" class="mb-4 text-lg font-bold text-slate-800">Overview &amp; Analytics</h2><div id="body-overview"></div></section>
+    <section id="panel-access" class="panel" aria-labelledby="h-access"><h2 id="h-access" class="mb-4 text-lg font-bold text-slate-800">Access and Admin</h2><div id="body-access"></div></section>
+    <section id="panel-integration" class="panel" aria-labelledby="h-integration"><h2 id="h-integration" class="mb-4 text-lg font-bold text-slate-800">Integration</h2><div id="body-integration"></div></section>
+    <section id="panel-foundation" class="panel" aria-labelledby="h-foundation"><h2 id="h-foundation" class="mb-4 text-lg font-bold text-slate-800">Data Foundation</h2><div id="body-foundation"></div></section>
+    <section id="panel-complaints" class="panel" aria-labelledby="h-complaints"><h2 id="h-complaints" class="mb-4 text-lg font-bold text-slate-800">Complaint Management</h2><div id="body-complaints"></div></section>
+    <section id="panel-review" class="panel" aria-labelledby="h-review"><h2 id="h-review" class="mb-4 text-lg font-bold text-slate-800">Human Review</h2><div id="body-review"></div></section>
+    <section id="panel-coordination" class="panel" aria-labelledby="h-coordination"><h2 id="h-coordination" class="mb-4 text-lg font-bold text-slate-800">Coordination and Actions</h2><div id="body-coordination"></div></section>
+    <section id="panel-institution" class="panel" aria-labelledby="h-institution"><h2 id="h-institution" class="mb-4 text-lg font-bold text-slate-800">Institution 360</h2><div id="body-institution"></div></section>
+  </main>
+</div>
+
+<div id="toast" class="pointer-events-none fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

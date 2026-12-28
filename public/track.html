@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track your complaint · Institution 360°</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    navy: { 50: '#f0f4f8', 100: '#d9e2ec', 700: '#1b365d', 800: '#0f2942', 900: '#0b1d3a' }
+  } } } };
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Inter',sans-serif}</style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+<header class="border-b border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-xs font-black text-white">360<span class="text-cyan-300">°</span></span>
+      <span class="text-sm font-bold text-slate-900">Institution 360°</span>
+    </a>
+    <a href="complaint-module.html" class="text-xs font-semibold text-blue-700 hover:underline">Submit a complaint →</a>
+  </div>
+</header>
+
+<main class="mx-auto max-w-4xl px-4 py-10">
+  <h1 class="text-2xl font-bold tracking-tight text-[#102743]">Track your complaint</h1>
+  <p class="mt-2 text-sm text-slate-600">Enter the reference number you received and the email address you filed with. Both are required — this stops anyone else from reading your complaint.</p>
+
+  <form id="track-form" class="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-2" novalidate>
+    <div>
+      <label for="reference" class="block text-xs font-semibold text-slate-700">Reference number</label>
+      <input id="reference" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" placeholder="C360-20261027-8F3A2B">
+    </div>
+    <div>
+      <label for="email" class="block text-xs font-semibold text-slate-700">Email used</label>
+      <input id="email" type="email" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+    </div>
+    <div class="sm:col-span-2">
+      <button id="submit" class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800 disabled:opacity-60">Check status</button>
+    </div>
+    <div id="error" class="hidden sm:col-span-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800" role="alert"></div>
+  </form>
+
+  <section id="result" class="mt-6 hidden"></section>
+
+  <p class="mt-8 text-[11px] leading-5 text-slate-500">The timeline shows only what the public tracking view is allowed to show. Officer names and internal case chat are never exposed here.</p>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('track-form');
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var err = $('error');
+    err.classList.add('hidden');
+    var reference = $('reference').value.trim();
+    var email = $('email').value.trim();
+    if (!reference || !email) { err.textContent = 'Both fields are required.'; err.classList.remove('hidden'); return; }
+
+    $('submit').disabled = true;
+    try {
+      var data = await A360.api('/track?reference=' + encodeURIComponent(reference) + '&email=' + encodeURIComponent(email));
+      render(data);
+    } catch (e) {
+      $('result').classList.add('hidden');
+      err.textContent = e.message;
+      err.classList.remove('hidden');
+    } finally {
+      $('submit').disabled = false;
+    }
+  });
+
+  function render(data) {
+    var c = data.complaint;
+    var timeline = (data.timeline || []).map(function (t, i, arr) {
+      return '<li class="relative pl-8">' +
+        '<span class="absolute left-0 top-1 h-3 w-3 rounded-full ' + (i === arr.length - 1 ? 'bg-blue-600 ring-4 ring-blue-100' : 'bg-slate-300') + '"></span>' +
+        '<p class="text-xs font-semibold text-slate-800">' + A360.escapeHtml(t.label) + '</p>' +
+        '<p class="text-[11px] text-slate-500">' + A360.escapeHtml(A360.fmtDate(t.at)) + '</p>' +
+        '</li>';
+    }).join('');
+
+    $('result').innerHTML =
+      '<div class="rounded-xl border border-slate-200 bg-white p-5">' +
+        '<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">' +
+          '<div><p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Reference</p>' +
+          '<p class="text-lg font-black text-slate-900">' + A360.escapeHtml(c.reference) + '</p></div>' +
+          '<span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">' + A360.escapeHtml(c.status) + '</span>' +
+        '</div>' +
+        '<dl class="mt-4 grid gap-3 sm:grid-cols-2 text-xs">' +
+          row('Institution', c.institution) + row('Category', c.category) + row('Urgency', c.urgency) +
+          row('Subject', c.subject) + row('Submitted', A360.fmtDate(c.submitted_at)) + row('Last update', A360.fmtDate(c.last_update)) +
+        '</dl>' +
+      '</div>' +
+      '<div class="mt-4 rounded-xl border border-slate-200 bg-white p-5">' +
+        '<h2 class="text-sm font-bold text-slate-900">Timeline</h2>' +
+        '<ol class="mt-4 space-y-4">' + timeline + '</ol>' +
+      '</div>';
+    $('result').classList.remove('hidden');
+  }
+
+  function row(label, value) {
+    return '<div><dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + A360.escapeHtml(label) + '</dt>' +
+      '<dd class="mt-0.5 font-semibold text-slate-800">' + A360.escapeHtml(value || '—') + '</dd></div>';
+  }
+})();
+</script>
+</body>
+</html>

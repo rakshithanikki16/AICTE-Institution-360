@@ -1,0 +1,33 @@
+# Installed dependencies and generated output
+node_modules/
+coverage/
+dist/
+build/
+
+# Local secrets; only keep the placeholder template
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local SQLite data (including WAL/journal files)
+data/*
+!data/.gitkeep
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Uploaded/private evidence
+uploads/*
+!uploads/.gitkeep
+
+# Logs, OS files and local IDE settings
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

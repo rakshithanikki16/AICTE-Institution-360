@@ -1,0 +1,24 @@
+/* Shared portfolio polish; no external dependencies. */
+.portfolio-dashboard,.portfolio-form {font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;}
+.portfolio-dashboard {background:#f1f5f9;}
+.portfolio-dashboard header {box-shadow:0 3px 14px #0b1d3a18;}
+.portfolio-dashboard #main {padding-top:24px;}
+.portfolio-dashboard .panel>h2 {font-size:clamp(1.25rem,2vw,1.65rem);letter-spacing:-.025em;margin-bottom:20px;}
+.portfolio-dashboard .panel .rounded-xl,.portfolio-dashboard .panel .rounded-lg.bg-white {box-shadow:0 2px 8px #0f294208;}
+.portfolio-dashboard #sidebar button,.portfolio-dashboard #sidebar a {min-height:40px;border-radius:9px;}
+.portfolio-dashboard #sidebar button:hover,.portfolio-dashboard #sidebar a:hover {background:#e8effb;}
+.portfolio-dashboard .portfolio-nav-label {font-size:10px;letter-spacing:.14em;font-weight:700;color:#64748b;padding:20px 16px 0;}
+.portfolio-demo {font-size:11px;color:#475569;margin:0 0 18px;line-height:1.5;}
+.portfolio-dashboard table th {letter-spacing:.035em;}
+.portfolio-dashboard table tbody tr:hover {background:#f8fafc;}
+.portfolio-dashboard #bell-menu {max-width:calc(100vw - 32px);}
+.portfolio-form {--bg:#f1f5f9;--card:#fff;--text:#17253b;--muted:#52637a;--border:#cbd5e1;--accent:#1d4ed8;--accent-t:#fff;--soft:#e8efff;--err:#b91c1c;--ok:#166534;color-scheme:light;}
+.portfolio-form .card {box-shadow:0 3px 12px #0f294208;border-radius:16px;}
+.portfolio-form input:not([type=checkbox]),.portfolio-form select,.portfolio-form textarea {background:#fff;}
+.portfolio-form button:hover:not(:disabled) {box-shadow:0 0 0 2px #1d4ed822;}
+.portfolio-form button:focus-visible,.portfolio-form a:focus-visible {outline:2px solid #1d4ed8;outline-offset:3px;}
+.portfolio-form .portfolio-brand {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;padding:14px 18px;background:#0b1d3a;color:#fff;border-radius:12px;}
+.portfolio-brand a {color:#fff;text-decoration:none;font-weight:700;}
+.portfolio-brand span {font-size:12px;color:#d9e2ec;}
+.portfolio-form h1 {font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;}
+@media(max-width:767px){.portfolio-dashboard #main{padding:14px;}.portfolio-dashboard #mobile-nav{min-height:44px;min-width:0;}.portfolio-form .wrap{padding:12px 12px 28px;}.portfolio-form header{padding:16px 12px 4px;}.portfolio-form .card{padding:14px;}.portfolio-form input,.portfolio-form select,.portfolio-form textarea{font-size:16px;}.portfolio-form button{min-height:44px;}}
