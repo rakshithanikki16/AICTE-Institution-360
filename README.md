@@ -126,3 +126,9 @@ The repository includes tests for routing decisions, alert rules, department-lev
 The source review copy excludes original complaint records, local databases and uploaded documents, installed dependencies, prior Git history and inactive legacy drafts. Do not upload those from the original project directory. Confirm the rights and permission of any team contributors before making a public repository.
 
 
+
+## Live Demo
+
+[Launch AICTE Institution 360](https://aicte-institution-360.onrender.com)
+
+Hosted on Render Free. Initial loading may take 50 seconds or more. Fictional demonstration data only. Demo credentials are available on request.
