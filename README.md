@@ -1,4 +1,10 @@
-# AICTE Institution 360°
+﻿# AICTE Institution 360°
+
+[![CI](https://github.com/rakshithanikki16/AICTE-Institution-360/actions/workflows/ci.yml/badge.svg)](https://github.com/rakshithanikki16/AICTE-Institution-360/actions)
+![Node.js](https://img.shields.io/badge/Node.js-24-green)
+![Database](https://img.shields.io/badge/Database-SQLite-blue)
+![Tests](https://img.shields.io/badge/Tests-47-brightgreen)
+![Status](https://img.shields.io/badge/Status-Student_Prototype-orange)
 
 **Cross-bureau complaint monitoring and coordination platform | Student hackathon prototype**
 
@@ -118,4 +124,5 @@ The repository includes tests for routing decisions, alert rules, department-lev
 ## Publishing safely
 
 The source review copy excludes original complaint records, local databases and uploaded documents, installed dependencies, prior Git history and inactive legacy drafts. Do not upload those from the original project directory. Confirm the rights and permission of any team contributors before making a public repository.
+
 
